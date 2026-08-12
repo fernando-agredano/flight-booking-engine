@@ -1,0 +1,78 @@
+{
+  "version": "0.1.0",
+  "exported_at": "2026-08-08 08:48:59",
+  "sessions": [
+    {
+      "id": "manual-save-flight-booking-engine",
+      "project": "flight-booking-engine",
+      "directory": "/",
+      "started_at": "2026-08-08 08:48:41"
+    }
+  ],
+  "observations": [
+    {
+      "id": 1,
+      "sync_id": "obs-744a7020945cb14b",
+      "session_id": "manual-save-flight-booking-engine",
+      "type": "decision",
+      "title": "Overbooking rule: economy vs business",
+      "content": "Economy cabin allows overbooking up to 10% over listed capacity, following common airline practice to offset no-shows. Business class NEVER overbooks. Implemented as OVERBOOKING_RATE = { economy: 0.1, business: 0 } in seat_manager.js effectiveCapacity(). Do not apply this rate to business under any circumstance.",
+      "project": "flight-booking-engine",
+      "scope": "project",
+      "revision_count": 1,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-08-08 08:48:41",
+      "review_after": "2027-02-08 08:48:41",
+      "created_at": "2026-08-08 08:48:41",
+      "updated_at": "2026-08-08 08:48:41"
+    },
+    {
+      "id": 2,
+      "sync_id": "obs-8addaf83f648b0b7",
+      "session_id": "manual-save-flight-booking-engine",
+      "type": "fix",
+      "title": "Bug: releaseSeats only freed first leg of connecting itinerary",
+      "content": "Found and fixed a bug where cancelling a connecting (2-leg) itinerary only released seat inventory on itinerary[0], leaking booked seats on the second leg forever. Fixed releaseSeats() in seat_manager.js to iterate itinerary.forEach(leg =\u003e ...) across ALL legs, not just the first. Added a regression test in tests/run_tests.js specifically for this case. If seat counts ever look wrong after cancellations on multi-leg routes, check this first.",
+      "project": "flight-booking-engine",
+      "scope": "project",
+      "revision_count": 1,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-08-08 08:48:41",
+      "created_at": "2026-08-08 08:48:41",
+      "updated_at": "2026-08-08 08:48:41"
+    },
+    {
+      "id": 3,
+      "sync_id": "obs-c161aadbf48a591e",
+      "session_id": "manual-save-flight-booking-engine",
+      "type": "decision",
+      "title": "Discounts apply before tax, not after",
+      "content": "Coupons and mileage redemptions must be applied to the pre-tax subtotal, not subtracted from the final total after tax. Airlines are required to charge tax only on the amount actually paid. Implemented by having discount_engine.js call fare_calculator's computeSubtotal()/computeTax() helpers directly instead of adjusting estimateFare()'s finished output. Do not refactor discount_engine to just subtract a flat amount off estimateFare().total - that overcharges tax.",
+      "project": "flight-booking-engine",
+      "scope": "project",
+      "revision_count": 1,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-08-08 08:48:41",
+      "review_after": "2027-02-08 08:48:41",
+      "created_at": "2026-08-08 08:48:41",
+      "updated_at": "2026-08-08 08:48:41"
+    },
+    {
+      "id": 4,
+      "sync_id": "obs-db9c33e9e1288212",
+      "session_id": "manual-save-flight-booking-engine",
+      "type": "decision",
+      "title": "Refunds calculated on price paid, not current listed price",
+      "content": "cancellation.js computes refunds as refundRate * booking.fare.total (the price actually paid at booking time, coupon included), never against the flight's current basePrice. A real bug happened when refund logic re-read the live flight price: if the price rose after booking, the customer was over-refunded relative to what they paid. Booking objects must keep their own frozen fare snapshot for this reason.",
+      "project": "flight-booking-engine",
+      "scope": "project",
+      "revision_count": 1,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-08-08 08:48:41",
+      "review_after": "2027-02-08 08:48:41",
+      "created_at": "2026-08-08 08:48:41",
+      "updated_at": "2026-08-08 08:48:41"
+    }
+  ],
+  "prompts": null
+}

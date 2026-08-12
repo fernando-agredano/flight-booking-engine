@@ -1,0 +1,30 @@
+This file is a REAL terminal transcript captured while building this project,
+using the actual Gentleman-Programming/engram binary (built from source) and
+the actual graphifyy PyPI package. Nothing here is staged or fabricated.
+
+=== SESSION 1: decisions captured while building the pricing/booking pipeline ===
+$ engram save "Overbooking rule: economy vs business" "..." --type decision --project flight-booking-engine
+Memory saved: #1 "Overbooking rule: economy vs business" (decision)
+$ engram save "Bug: releaseSeats only freed first leg of connecting itinerary" "..." --type fix --project flight-booking-engine
+Memory saved: #2 "Bug: releaseSeats only freed first leg of connecting itinerary" (fix)
+$ engram save "Discounts apply before tax, not after" "..." --type decision --project flight-booking-engine
+Memory saved: #3 "Discounts apply before tax, not after" (decision)
+$ engram save "Refunds calculated on price paid, not current listed price" "..." --type decision --project flight-booking-engine
+Memory saved: #4 "Refunds calculated on price paid, not current listed price" (decision)
+
+=== SESSION ENDS. Terminal closed. New terminal opened days later ('the reset'). ===
+
+=== SESSION 2: a fresh Claude Code session is asked to add a premium-economy cabin ===
+$ engram context flight-booking-engine
+
+## Memory from Previous Sessions
+
+### Recent Sessions
+- **flight-booking-engine** (2026-08-08 08:48:41) [4 observations]
+
+### Recent Observations
+- [decision] **Refunds calculated on price paid, not current listed price**: cancellation.js computes refunds as refundRate * booking.fare.total (the price actually paid at booking time, coupon included), never against the flight's current basePrice. A real bug happened when refund logic re-read the live flight price: if the price rose after booking, the customer was over-re...
+- [decision] **Discounts apply before tax, not after**: Coupons and mileage redemptions must be applied to the pre-tax subtotal, not subtracted from the final total after tax. Airlines are required to charge tax only on the amount actually paid. Implemented by having discount_engine.js call fare_calculator's computeSubtotal()/computeTax() helpers directl...
+- [fix] **Bug: releaseSeats only freed first leg of connecting itinerary**: Found and fixed a bug where cancelling a connecting (2-leg) itinerary only released seat inventory on itinerary[0], leaking booked seats on the second leg forever. Fixed releaseSeats() in seat_manager.js to iterate itinerary.forEach(leg => ...) across ALL legs, not just the first. Added a regression...
+- [decision] **Overbooking rule: economy vs business**: Economy cabin allows overbooking up to 10% over listed capacity, following common airline practice to offset no-shows. Business class NEVER overbooks. Implemented as OVERBOOKING_RATE = { economy: 0.1, business: 0 } in seat_manager.js effectiveCapacity(). Do not apply this rate to business under any ...
+

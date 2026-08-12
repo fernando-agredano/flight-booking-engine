@@ -1,0 +1,66 @@
+This file is a REAL terminal transcript captured by running the actual
+graphifyy PyPI package (pip install graphifyy) against this repository.
+No text below is fabricated; every command was actually executed.
+
+=== Build the graph (local tree-sitter parsing, no LLM, no API key) ===
+$ graphify update .
+Re-extracting code files in . (no LLM needed)...
+[graphify watch] Rebuilt (no clustering): 80 nodes, 182 edges
+
+$ graphify cluster-only . --no-label
+Loading existing graph...
+Graph: 80 nodes, 160 edges
+Re-clustering...
+Done - 7 communities. GRAPH_REPORT.md, graph.json and graph.html updated.
+
+=== Architectural hubs (god-nodes) ===
+$ graphify god-nodes --top 8
+God nodes (most connected):
+  1. cancelBooking() - 9 edges
+  2. search() - 8 edges
+  3. createBooking() - 7 edges
+  4. reserveSeats() - 7 edges
+  5. main() - 6 edges
+  6. getFlight() - 6 edges
+  7. previewAvailability() - 6 edges
+  8. releaseSeats() - 6 edges
+
+=== Scenario: 'I'm about to add a premium-economy cabin class.'
+     Question: what breaks if I touch releaseSeats()? ===
+$ graphify affected "releaseSeats()"
+Affected nodes for releaseSeats()
+Relations: calls, indirect_call, references, imports, imports_from, re_exports, inherits, extends, implements, uses, mixes_in, embeds, requires
+Depth: 2
+- cancellation.js [imports] src/booking/cancellation.js:L15
+- cancelBooking() [calls] src/booking/cancellation.js:L39
+- seat_manager.js [indirect_call] src/inventory/seat_manager.js:L69
+- run_tests.js [imports] tests/run_tests.js:L11
+- cli.js [imports_from] src/cli.js:L13
+- main() [calls] src/cli.js:L53
+- reservation.js [imports_from] src/booking/reservation.js:L8
+- flight_search.js [imports_from] src/search/flight_search.js:L8
+
+=== Question: explain seat_manager.js and everything it touches ===
+$ graphify explain "seat_manager.js"
+Node: seat_manager.js
+  ID:        src_inventory_seat_manager
+  Source:    src/inventory/seat_manager.js L1
+  Type:      code
+  Community: Community 4
+  Degree:    14
+
+Connections (14):
+  <-- run_tests.js [imports_from] [EXTRACTED] tests/run_tests.js:L11
+  <-- reservation.js [imports_from] [EXTRACTED] src/booking/reservation.js:L8
+  <-- cancellation.js [imports_from] [EXTRACTED] src/booking/cancellation.js:L15
+  <-- flight_search.js [imports_from] [EXTRACTED] src/search/flight_search.js:L8
+  --> flight_store.js [imports_from] [EXTRACTED] src/inventory/seat_manager.js:L12
+  --> reserveSeats() [indirect_call] [INFERRED] src/inventory/seat_manager.js:L69
+  --> getFlight() [imports] [EXTRACTED] src/inventory/seat_manager.js:L12
+  --> previewAvailability() [indirect_call] [INFERRED] src/inventory/seat_manager.js:L69
+  --> releaseSeats() [indirect_call] [INFERRED] src/inventory/seat_manager.js:L69
+  --> updateFlight() [imports] [EXTRACTED] src/inventory/seat_manager.js:L12
+  --> seatsAvailable() [indirect_call] [INFERRED] src/inventory/seat_manager.js:L69
+  --> effectiveCapacity() [contains] [EXTRACTED] src/inventory/seat_manager.js:L16
+  --> { getFlight, updateFlight } [contains] [EXTRACTED] src/inventory/seat_manager.js:L12
+  --> OVERBOOKING_RATE [contains] [EXTRACTED] src/inventory/seat_manager.js:L14

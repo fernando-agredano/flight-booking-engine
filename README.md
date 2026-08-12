@@ -37,7 +37,6 @@ tests/run_tests.js   suite de pruebas sin dependencias (8 pruebas, todas pasan)
 
 server/app.js     API Express que envuelve los módulos reales de src/ (sin lógica duplicada)
 web-react/        Dashboard con React + Vite + Material UI, habla con la API en vivo
-web/index.html    versión HTML de un solo archivo, sin build (sin necesidad de npm install)
 ```
 
 Ejecutar la demo por CLI:
@@ -59,21 +58,17 @@ esas reglas son exactamente lo que vale la pena mostrarle a Graphify y Engram ha
 
 ---
 
-## Dos dashboards, dos propósitos
-
-**`web/index.html`** — sin build, un solo archivo, funciona con doble clic. Sin instalación,
-sin servidor, sin `npm run dev`. Ideal para un vistazo rápido sin ninguna fricción.
+## El dashboard
 
 **`web-react/` + `server/app.js`** — una app real de React + Material UI que habla en vivo
-con un backend Express real que envuelve los módulos *reales* de `src/` — esta vez no hay
-lógica de negocio reimplementada en el navegador. Reservar un vuelo aquí consume de verdad el
-inventario de asientos en el servidor; volver a buscar refleja eso en tiempo real. Se ejecuta
-con `npm run dev` desde la raíz del repo. Este es el que hay que correr si quieres verlo como
-un flujo de desarrollo full-stack real, en lugar de un archivo de demo estático.
+con un backend Express real que envuelve los módulos *reales* de `src/` — no hay lógica de
+negocio reimplementada en el navegador. Reservar un vuelo aquí consume de verdad el inventario
+de asientos en el servidor; volver a buscar refleja eso en tiempo real. Se ejecuta con
+`npm run dev` desde la raíz del repo.
 
-Ambos muestran las mismas 3 vistas: búsqueda/reserva, memorias de Engram y el grafo de
-Graphify. Ver [Ejecutar el dashboard de React localmente](#ejecutar-el-dashboard-de-react-localmente)
-más abajo para la configuración.
+Muestra las mismas 3 vistas: búsqueda/reserva, memorias de Engram y el grafo de Graphify. Ver
+[Ejecutar el dashboard de React localmente](#ejecutar-el-dashboard-de-react-localmente) más
+abajo para la configuración.
 
 ---
 
@@ -201,28 +196,10 @@ agente abre ya sabiendo el mapa *y* la historia.
 
 ---
 
-## El dashboard sin build (`web/index.html`)
-
-Las mismas 3 pestañas de más abajo, pero como un solo archivo HTML autocontenido — sin
-framework, sin paso de build, sin servidor:
-
-- **Buscar**: interfaz de búsqueda/reserva (llama a un espejo en JS de las reglas de
-  `src/pricing`, documentado en línea dentro del archivo — no habla con el backend de
-  Express)
-- **Reglas & memoria**: las 4 memorias reales de Engram, con su `sync_id` y timestamp reales
-- **Grafo del código**: el grafo interactivo de Graphify embebido directamente en la página
-  (sin iframe, sin dependencias externas — el propio `vis-network` está incluido en línea,
-  así que funciona sin conexión)
-
-Solo hay que hacer doble clic en `web/index.html`. No hay nada que instalar.
-
----
-
 ## Ejecutar el dashboard de React localmente
 
-A diferencia del archivo anterior, este habla con un **backend real** — reservar un vuelo
-consume de verdad el inventario de asientos en el servidor, y volver a buscar lo refleja en
-vivo.
+Este dashboard habla con un **backend real** — reservar un vuelo consume de verdad el
+inventario de asientos en el servidor, y volver a buscar lo refleja en vivo.
 
 ### 1. Instalar dependencias (solo la primera vez)
 
